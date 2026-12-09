@@ -5,6 +5,7 @@ namespace SilverStripe\Reports;
 use SilverStripe\Core\Convert;
 use SilverStripe\ORM\FieldType\DBField;
 use SilverStripe\Model\ModelData;
+use SilverStripe\View\FormatInterpolator;
 
 /**
  * Renderer for showing SideReports in CMSMain
@@ -79,10 +80,7 @@ class SideReportView extends ModelData
 
         // Formatting, a la TableListField
         if (!empty($info['formatting'])) {
-            $format = str_replace('$value', "__VAL__", $info['formatting'] ?? '');
-            $format = preg_replace('/\$([A-Za-z0-9-_]+)/', '$record->$1', $format ?? '');
-            $format = str_replace('__VAL__', '$val', $format ?? '');
-            $val = eval('return "' . $format . '";');
+            $val = FormatInterpolator::create()->interpolate($info['formatting'], $val, $record);
         }
 
         $prefix = empty($info['newline']) ? "" : "<br>";

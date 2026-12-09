@@ -21,7 +21,7 @@
     ],
     "require": {
         "php": "^8.3",
-        "silverstripe/framework": "^6",
+        "silverstripe/framework": "^6.4",
         "silverstripe/admin": "^3",
         "silverstripe/versioned": "^3",
         "silverstripe/cms": "^6",
