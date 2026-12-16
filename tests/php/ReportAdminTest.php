@@ -73,6 +73,16 @@ class ReportAdminTest extends FunctionalTest
         $this->assertSame($expected, $response->getStatusCode());
     }
 
+    public function testGetEditFormRecord(): void
+    {
+        $report = FakeReport::create();
+        $form = $this->mockController($report)->getEditForm();
+        $this->assertSame($report, $form->getRecord());
+
+        $form = ReportAdmin::create()->getEditForm();
+        $this->assertNull($form->getRecord());
+    }
+
     /**
      * @param Report $report
      * @return ReportAdmin

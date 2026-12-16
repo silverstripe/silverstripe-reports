@@ -287,6 +287,8 @@ class ReportAdmin extends LeftAndMain implements PermissionProvider
             'panel panel--padded panel--scrollable cms-edit-form cms-panel-padded' . $this->BaseCSSClasses()
         );
         $form->loadDataFrom($this->request->getVars());
+        // Set the report as the form record. The fields still get their values from the filters in the request.
+        $form->setRecord($report);
 
         $this->extend('updateEditForm', $form);
 
