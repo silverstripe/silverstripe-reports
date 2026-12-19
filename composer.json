@@ -21,21 +21,12 @@
     ],
     "require": {
         "php": "^8.3",
-<<<<<<< HEAD
         "silverstripe/framework": "^7",
         "silverstripe/admin": "^4",
         "silverstripe/versioned": "^4",
         "silverstripe/cms": "^7",
         "silverstripe/config": "^4",
         "silverstripe/assets": "^4"
-=======
-        "silverstripe/framework": "^6.4",
-        "silverstripe/admin": "^3",
-        "silverstripe/versioned": "^3",
-        "silverstripe/cms": "^6",
-        "silverstripe/config": "^3",
-        "silverstripe/assets": "^3"
->>>>>>> 6
     },
     "require-dev": {
         "phpunit/phpunit": "^11.3",
